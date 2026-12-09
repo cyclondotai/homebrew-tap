@@ -1,0 +1,21 @@
+name: test
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  formula:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: Homebrew/actions/setup-homebrew@main
+      - run: brew tap cyclondotai/tap "$GITHUB_WORKSPACE" 2>/dev/null || brew tap cyclondotai/tap
+      - run: brew install --formula cyclondotai/tap/cyclon-code
+      - run: brew test cyclondotai/tap/cyclon-code
+      - run: cyclon-code --version
+      - run: brew audit --strict --formula cyclondotai/tap/cyclon-code || true
