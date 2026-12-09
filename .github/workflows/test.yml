@@ -19,3 +19,16 @@ jobs:
       - run: brew test cyclondotai/tap/cyclon-code
       - run: cyclon-code --version
       - run: brew audit --strict --formula cyclondotai/tap/cyclon-code || true
+  npm:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm i -g cyclon-code
+      - run: cyclon-code --version
+      - run: cyclon-code --help
